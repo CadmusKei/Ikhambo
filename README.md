@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Ikhambo
 
-## Getting Started
+Infrastructure that lets any booking platform reach rural hosts over WhatsApp and SMS. The Ikhambo website is the demo and first customer.
 
-First, run the development server:
+Built for a tourism department hackathon; theme: Rural Inclusion (Community-Based Tourism).
+
+## Status
+
+| Part | State |
+|---|---|
+| Home page | Built |
+| Booking page | Layout built; form in progress |
+| Bridge (API) | Planned |
+| Database | Planned |
+| WhatsApp / SMS | Planned |
+
+Listings, hosts and prices are placeholder data.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Now:** Next.js (App Router), React, JavaScript, Tailwind CSS, pnpm
+- **Planned:** FastAPI, Supabase, Vercel, WhatsApp Cloud API, Africa's Talking (SMS)
 
-## Learn More
+## Planned booking flow
 
-To learn more about Next.js, take a look at the following resources:
+1. A visitor books an experience on a partner site.
+2. The site calls `POST /v1/bookings` on the bridge.
+3. The bridge saves the booking as pending and messages the host.
+4. The host replies YES or NO.
+5. The bridge updates the status and calls the partner back.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The repo will be split into `web/` (Next.js) and `bridge/` (FastAPI).
